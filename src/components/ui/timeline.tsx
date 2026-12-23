@@ -398,40 +398,44 @@ export default function Timeline({
     <div id={id}>
     <section
       aria-label={`${title}, list`}
-      className="px-6 py-16 md:hidden"
+      className="px-6 py-16 md:px-10 md:py-20 lg:hidden"
       style={sectionStyle}
     >
-      <h2 className="font-hero text-5xl font-black leading-none tracking-[-0.045em]">{title}</h2>
-      <p className="mt-3 font-hero text-lg font-black tracking-[-0.03em]" style={mutedTextStyle}>
-        {periodLabel}
-      </p>
-      <div className="mt-8 aspect-[4/5] w-full max-w-xs overflow-hidden rounded-3xl">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={imageUrl} alt={imageAlt} draggable={false} className="h-full w-full object-cover object-center" />
+      <div className="mx-auto max-w-4xl md:grid md:grid-cols-[17rem_1fr] md:gap-14">
+        <div className="md:sticky md:top-24 md:self-start">
+          <h2 className="font-hero text-5xl font-black leading-none tracking-[-0.045em]">{title}</h2>
+          <p className="mt-3 font-hero text-lg font-black tracking-[-0.03em]" style={mutedTextStyle}>
+            {periodLabel}
+          </p>
+          <div className="mt-8 aspect-[4/5] w-full max-w-xs overflow-hidden rounded-3xl">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imageUrl} alt={imageAlt} draggable={false} className="h-full w-full object-cover object-center" />
+          </div>
+        </div>
+        <ol className="relative mt-12 ml-2 space-y-10 border-l pl-8 md:mt-2 md:ml-0 md:space-y-12 md:pl-10" style={{ borderColor: activeColor }}>
+          {items.map((item) => (
+            <li key={item.id} className="relative">
+              <span
+                aria-hidden
+                className="absolute top-2 -left-[2.4rem] size-3 rounded-full ring-4 md:-left-[2.9rem]"
+                style={{ ...activeStyle, ["--tw-ring-color" as string]: backgroundColor }}
+              />
+              <div className="flex items-center gap-4">
+                <MilestoneLogo item={item} heightClass="h-9 md:h-11" />
+                <h3 className="flex-1 font-hero text-lg leading-tight font-black tracking-[-0.03em] md:text-xl">
+                  <HeadingText heading={item.heading} />
+                </h3>
+              </div>
+              <p className="mt-3 font-script text-base leading-relaxed md:text-lg">{item.content}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ol className="relative mt-12 ml-2 space-y-10 border-l pl-8" style={{ borderColor: activeColor }}>
-        {items.map((item) => (
-          <li key={item.id} className="relative">
-            <span
-              aria-hidden
-              className="absolute top-2 -left-[2.4rem] size-3 rounded-full ring-4"
-              style={{ ...activeStyle, ["--tw-ring-color" as string]: backgroundColor }}
-            />
-            <div className="flex items-center gap-4">
-              <MilestoneLogo item={item} heightClass="h-9" />
-              <h3 className="flex-1 font-hero text-lg leading-tight font-black tracking-[-0.03em]">
-                <HeadingText heading={item.heading} />
-              </h3>
-            </div>
-            <p className="mt-3 font-script text-base leading-relaxed">{item.content}</p>
-          </li>
-        ))}
-      </ol>
     </section>
     <section
       ref={sectionRef}
       aria-label={title}
-      className="relative hidden h-[200vw] w-full md:block"
+      className="relative hidden h-[200vw] w-full lg:block"
       style={sectionStyle}
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden pt-[calc(10%+30px)] max-[600px]:top-[5%]">

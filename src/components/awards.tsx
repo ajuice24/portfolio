@@ -69,7 +69,7 @@ export function Awards() {
         <h2 className="font-display text-4xl tracking-tight md:text-5xl">Awards &amp; certifications</h2>
         <p className="mt-3 max-w-md text-muted-foreground">A few things I&apos;ve earned along the way. Give a medal a tap.</p>
 
-        <ul className="mt-16 grid gap-x-6 gap-y-20 sm:grid-cols-2 md:mt-20 lg:grid-cols-3">
+        <ul className="mx-auto mt-16 grid max-w-md gap-y-20 md:mt-20 md:max-w-none md:grid-cols-3 md:gap-x-6">
           {awards.map((award, i) => (
             <li
               key={award.title}

@@ -125,9 +125,9 @@ const stickers: Sticker[] = [
   { id: "orange", art: <OrangeSlice />, tint: "#f7d9a8", className: "left-[18%] top-[-2%] hidden size-16 md:block", rotate: 6, delay: 0 },
   { id: "cherries", art: <Cherries />, tint: "#cfe5d6", className: "left-[8%] top-[-4%] size-16 md:left-[60%] md:top-[-6%] md:size-24", rotate: -6, delay: 0.08 },
   { id: "strawberry", art: <Strawberry />, tint: "#d9e6c3", className: "right-[6%] top-[-6%] size-14 md:right-[10%] md:size-20", rotate: -10, delay: 0.16 },
-  { id: "watermelon", art: <Watermelon />, tint: "#f6e3b0", className: "left-[3%] top-[82%] size-16 md:left-[6%] md:top-[70%] md:size-24", rotate: -8, delay: 0.24 },
-  { id: "lemon", art: <Lemon />, tint: "#f2a58f", className: "left-[26%] top-[90%] size-14 md:left-[19%] md:top-[84%] md:size-20", rotate: 10, delay: 0.32 },
-  { id: "pear", art: <Pear />, tint: "#f4c3b3", className: "right-[4%] top-[84%] size-16 md:right-[6%] md:top-[72%] md:size-24", rotate: 8, delay: 0.4 },
+  { id: "watermelon", art: <Watermelon />, tint: "#f6e3b0", className: "left-[2%] top-[80%] size-16 md:left-[6%] md:top-[70%] md:size-24", rotate: -8, delay: 0.24 },
+  { id: "lemon", art: <Lemon />, tint: "#f2a58f", className: "left-[27%] top-[88%] size-12 md:left-[19%] md:top-[84%] md:size-20", rotate: 10, delay: 0.32 },
+  { id: "pear", art: <Pear />, tint: "#f4c3b3", className: "right-[3%] top-[82%] size-16 md:right-[6%] md:top-[72%] md:size-24", rotate: 8, delay: 0.4 },
 ];
 
 /**
