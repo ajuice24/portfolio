@@ -327,21 +327,25 @@ function FullscreenNav({
 
   return (
     <div ref={rootRef}>
-      <header className={`fixed top-0 right-0 left-0 z-[70] flex h-20 items-center justify-between gap-4 px-5 sm:px-8 ${headerClassName}`}>
-        <a
-          href={brandHref}
-          className="min-w-0 truncate text-sm font-semibold uppercase tracking-[0.12em] transition-colors duration-300 delay-700 motion-reduce:transition-none sm:text-lg sm:tracking-[0.15em]"
-          style={{ color: barColor }}
-        >
-          {brand}
-        </a>
+      <header className={`pointer-events-none fixed top-0 right-0 left-0 z-[70] flex h-20 items-center justify-between gap-4 px-5 sm:px-8 ${headerClassName}`}>
+        {brand ? (
+          <a
+            href={brandHref}
+            className="min-w-0 truncate text-sm font-semibold uppercase tracking-[0.12em] transition-colors duration-300 delay-700 motion-reduce:transition-none sm:text-lg sm:tracking-[0.15em]"
+            style={{ color: barColor }}
+          >
+            {brand}
+          </a>
+        ) : (
+          <span aria-hidden />
+        )}
 
         <button
           ref={toggleButtonRef}
           onClick={onToggleMenu}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
-          className="flex size-10 shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 max-[1025px]:size-14 max-md:size-10"
+          className={`pointer-events-auto flex size-12 shrink-0 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full p-3 transition-colors duration-300 motion-reduce:transition-none ${isOpen ? "" : "bg-background/85 shadow-[0_1px_8px_var(--sticker-shadow)] backdrop-blur"}`}
         >
           <span
             style={{ backgroundColor: barColor }}

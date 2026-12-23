@@ -10,7 +10,7 @@ export function SiteFooter() {
   return (
     <footer className="relative isolate overflow-hidden border-t border-foreground/15 bg-background text-foreground">
       <div className="mx-auto flex w-full max-w-6xl flex-col px-6 pt-16 pb-8 md:px-10 md:pt-24">
-        <div className="relative mx-auto w-full max-w-5xl py-20 md:py-28">
+        <div className="relative mx-auto w-full max-w-5xl pt-20 pb-40 md:py-28">
           <FruitStickers />
           <div className="relative text-center">
             <h2 className="font-display text-[clamp(3rem,9vw,6.75rem)] leading-[1.05] font-bold tracking-tighter">
@@ -33,7 +33,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-center gap-x-10 gap-y-3 md:mt-10 md:flex-row">
+        <div className="mt-4 flex flex-col items-center justify-center gap-x-10 gap-y-3 md:mt-10 md:flex-row">
           <CopyEmailButton email={profile.email} />
           <nav aria-label="Elsewhere" className="flex items-center gap-8">
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -45,11 +45,11 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-16 flex items-center justify-between gap-4 border-t border-foreground/15 pt-6 text-base text-muted-foreground md:mt-20">
-          <p>
+        <div className="mt-16 flex items-center justify-between gap-4 border-t border-foreground/15 pt-6 text-sm text-muted-foreground sm:text-base md:mt-20">
+          <p className="min-w-0">
             © <Year /> {profile.name}
           </p>
-          <a href="#top" className="group inline-flex min-h-11 cursor-pointer items-center gap-3 transition-colors hover:text-accent">
+          <a href="#top" className="group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-3 whitespace-nowrap transition-colors hover:text-accent">
             Back to top
             <span className="flex size-9 items-center justify-center rounded-full border border-foreground/25 transition-transform duration-200 group-hover:-translate-y-1 motion-reduce:transition-none">
               <ArrowUp className="size-4" aria-hidden />

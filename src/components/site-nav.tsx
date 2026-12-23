@@ -11,7 +11,7 @@ export function SiteNav() {
   return (
     <ImmersiveFullscreenNav
       navConfig={{
-        brand: profile.name,
+        brand: "",
         brandHref: "#top",
         overlayBg: "#16130f",
         headerOpenColor: "#f6efe4",

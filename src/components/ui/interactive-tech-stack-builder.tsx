@@ -660,12 +660,15 @@ export function TechStackBuilder({ modules = MODULES, onComplete, onSkip, classN
           {groups.map((group) => (
             <div key={group.label}>
               <h3 className="font-sans text-sm text-muted-foreground">{group.label}</h3>
-              <div className="mt-3 flex flex-wrap gap-4">
+              <div
+                className="mt-3 grid grid-flow-dense gap-y-4 lg:flex lg:flex-wrap lg:gap-4"
+                style={{ gridTemplateColumns: `repeat(${COLS}, ${metrics.stud}px)` }}
+              >
                 {group.modules.map((module) => {
                   const startRect = animatingBlocks[module.id];
                   return (
+                    <div key={module.id} className="lg:contents" style={{ gridColumn: `span ${module.studs}` }}>
                     <ModuleBlock
-                      key={module.id}
                       module={module}
                       studWidth={metrics.stud}
                       apex={metrics.apex}
@@ -677,6 +680,7 @@ export function TechStackBuilder({ modules = MODULES, onComplete, onSkip, classN
                       onAnimationComplete={() => clearAnimation(module.id)}
                       onClick={(event) => handleToggleEquip(module.id, event)}
                     />
+                    </div>
                   );
                 })}
               </div>

@@ -395,11 +395,43 @@ export default function Timeline({
   });
 
   return (
+    <div id={id}>
+    <section
+      aria-label={`${title}, list`}
+      className="px-6 py-16 md:hidden"
+      style={sectionStyle}
+    >
+      <h2 className="font-hero text-5xl font-black leading-none tracking-[-0.045em]">{title}</h2>
+      <p className="mt-3 font-hero text-lg font-black tracking-[-0.03em]" style={mutedTextStyle}>
+        {periodLabel}
+      </p>
+      <div className="mt-8 aspect-[4/5] w-full max-w-xs overflow-hidden rounded-3xl">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={imageUrl} alt={imageAlt} draggable={false} className="h-full w-full object-cover object-center" />
+      </div>
+      <ol className="relative mt-12 ml-2 space-y-10 border-l pl-8" style={{ borderColor: activeColor }}>
+        {items.map((item) => (
+          <li key={item.id} className="relative">
+            <span
+              aria-hidden
+              className="absolute top-2 -left-[2.4rem] size-3 rounded-full ring-4"
+              style={{ ...activeStyle, ["--tw-ring-color" as string]: backgroundColor }}
+            />
+            <div className="flex items-center gap-4">
+              <MilestoneLogo item={item} heightClass="h-9" />
+              <h3 className="flex-1 font-hero text-lg leading-tight font-black tracking-[-0.03em]">
+                <HeadingText heading={item.heading} />
+              </h3>
+            </div>
+            <p className="mt-3 font-script text-base leading-relaxed">{item.content}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
     <section
       ref={sectionRef}
-      id={id}
       aria-label={title}
-      className="relative h-[200vw] w-full max-[600px]:h-[400vh]"
+      className="relative hidden h-[200vw] w-full md:block"
       style={sectionStyle}
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden pt-[calc(10%+30px)] max-[600px]:top-[5%]">
@@ -526,12 +558,13 @@ export default function Timeline({
         </div>
       </div>
     </section>
+    </div>
   );
 }
 
 const logoHeight = "h-[3.4vw] max-[600px]:h-[9.6vw]";
 
-function MilestoneLogo({ item }: { item: TimelineItem }) {
+function MilestoneLogo({ item, heightClass = logoHeight }: { item: TimelineItem; heightClass?: string }) {
   const logo = item.logo;
   if (!logo) return null;
 
@@ -545,14 +578,14 @@ function MilestoneLogo({ item }: { item: TimelineItem }) {
         src={logo.src}
         alt={logo.alt}
         draggable={false}
-        className={`${logoHeight} w-auto shrink-0 object-contain`}
+        className={`${heightClass} w-auto shrink-0 object-contain`}
       />
     );
   }
 
   return (
     <span
-      className={`relative block shrink-0 overflow-hidden ${logoHeight}`}
+      className={`relative block shrink-0 overflow-hidden ${heightClass}`}
       style={{ aspectRatio: `${view.w * logo.aspect} / ${view.h}` }}
     >
       <img

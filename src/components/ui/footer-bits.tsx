@@ -21,7 +21,7 @@ export function CopyEmailButton({ email }: { email: string }) {
       type="button"
       onClick={copy}
       aria-label={`Copy ${email}`}
-      className="group inline-flex min-h-14 max-w-full cursor-pointer items-center gap-3 rounded-full border border-foreground/25 bg-card py-1.5 pr-6 pl-1.5 text-base shadow-[0_2px_0_var(--border)] transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 active:translate-y-0 motion-reduce:transition-none sm:text-lg"
+      className="group inline-flex min-h-14 max-w-full cursor-pointer items-center gap-3 rounded-full border border-foreground/25 bg-card py-1.5 pr-4 pl-1.5 text-[0.95rem] sm:pr-6 shadow-[0_2px_0_var(--border)] transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/50 active:translate-y-0 motion-reduce:transition-none sm:text-lg"
     >
       <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-background transition-transform duration-200 group-hover:rotate-[-8deg] group-hover:scale-105 motion-reduce:transition-none">
         {copied ? <Check className="size-5" aria-hidden /> : <Mail className="size-5" aria-hidden />}
