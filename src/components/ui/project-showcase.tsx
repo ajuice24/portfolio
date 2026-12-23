@@ -52,7 +52,7 @@ export function ProjectShowcase({ projects }: { projects: ShowcaseProject[] }) {
     if (!preview || !box) return;
     const rect = box.getBoundingClientRect();
     const heading = box.querySelector("h2");
-    const list = box.querySelector("[data-work-list]");
+    const list = box.querySelector<HTMLElement>("[data-work-list]");
     const headingLimit = heading ? heading.offsetTop + heading.offsetHeight + 16 : 8;
     const viewTop = Math.max(headingLimit, -rect.top + 16);
     const viewBottom = Math.min(box.clientHeight - 8, window.innerHeight - rect.top - 16);
