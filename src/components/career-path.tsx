@@ -96,7 +96,7 @@ export function CareerPath() {
       mutedTextColor="#345c4c"
       activeColor="#8a7d6c"
       backgroundColor="#f3eadf"
-      imageUrl="/assets/photo_2026-11-15_02-04-59.jpg"
+      imageUrl="/assets/Gemini_Generated_Image_a7c333a4c187476e.jpeg"
       imageAlt="Portrait of Mohamed Ajmal Ahmed"
       topItems={topItems}
       bottomItems={bottomItems}

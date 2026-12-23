@@ -72,6 +72,7 @@
   --font-sans: var(--font-body), "Iowan Old Style", Palatino, serif;
   --font-display: var(--font-heading), "Iowan Old Style", Palatino, serif;
   --font-hero: "Inter Display", Inter, "SF Pro Display", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --font-brush: var(--font-accent), "Segoe Script", "Brush Script MT", cursive;
   --font-script: "Segoe Script", "Bradley Hand", "Snell Roundhand", "Brush Script MT", cursive;
   --animate-fade-in: fade-in 0.3s ease both;
 }

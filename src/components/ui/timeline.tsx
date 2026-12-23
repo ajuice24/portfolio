@@ -158,7 +158,7 @@ export default function Timeline({
   mutedTextColor = "#345c4c",
   activeColor = "#8a7d6c",
   backgroundColor = "#f3eadf",
-  imageUrl = "/assets/photo_2026-11-15_02-04-59.jpg",
+  imageUrl = "/assets/photo_2026-11-15_02-04-59.jpeg",
   imageAlt = "Portrait of Mohamed Ajmal Ahmed",
   duration,
   scrollDuration = 1.2,
